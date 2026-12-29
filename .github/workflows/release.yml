@@ -93,11 +93,11 @@ jobs:
           merge-multiple: true
           path: assets
       - name: Verify six packages, add offline editor and checksums
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           python3 desktop/distribute.py verify
-          git for-each-ref --format='%(contents)' "$GITHUB_REF" > release.md
-          if ! grep -q '[^[:space:]]' release.md; then git log -1 --format=%B > release.md; fi
-          printf '\n[下载说明和图文教程](https://github.com/%s/blob/%s/README.md)\n' "$GITHUB_REPOSITORY" "$GITHUB_REF_NAME" >> release.md
+          python3 desktop/distribute.py notes
           (cd assets && sha256sum BlueMoonEditor-* > SHA256SUMS.txt)
       - name: Publish only after all builds succeed
         env:

@@ -1,5 +1,9 @@
 """Keep the desktop archives and the self-contained web editor separate from source/media."""
 import sys
+import json
+import os
+import re
+import urllib.request
 import tarfile
 import subprocess
 import zipfile
@@ -69,5 +73,31 @@ def verify():
         f.write(ROOT/'web/index.html', 'index.html')
 
 
+def notes():
+    # A runner can check out a tag as a detached commit without its annotation.
+    repo, tag = os.environ['GITHUB_REPOSITORY'], os.environ['GITHUB_REF_NAME']
+    if not re.fullmatch(r'v\d+\.\d+\.\d+', tag):
+        raise ValueError('Invalid version')
+
+    def api(path):
+        req = urllib.request.Request(f'https://api.github.com/repos/{repo}/git/{path}')
+        if os.getenv('GH_TOKEN'):
+            req.add_header('Authorization', 'Bearer ' + os.environ['GH_TOKEN'])
+        with urllib.request.urlopen(req, timeout=30) as response:
+            return json.load(response)
+
+    ref = api('ref/tags/' + tag)['object']
+    if ref['type'] == 'tag':
+        annotation = api('tags/' + ref['sha'])
+        ref = annotation['object']
+        message = annotation['message'].strip()
+    else:
+        message = subprocess.check_output(['git', 'log', '-1', '--format=%B'], encoding='utf8').strip()
+    if not message or ref['type'] != 'commit' or ref['sha'] != os.environ['GITHUB_SHA']:
+        raise ValueError('Missing release notes or mismatched commit')
+    link = f'https://github.com/{repo}/blob/{tag}/README.md'
+    Path('release.md').write_text(f'{message}\n\n[下载说明和图文教程]({link})\n', encoding='utf8')
+
+
 if __name__ == '__main__':
-    {'check': check, 'pack': pack, 'verify': verify}[sys.argv[1]]()
+    {'check': check, 'pack': pack, 'verify': verify, 'notes': notes}[sys.argv[1]]()
