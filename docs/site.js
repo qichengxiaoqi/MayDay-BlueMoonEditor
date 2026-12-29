@@ -1,4 +1,24 @@
 'use strict';
+// Read only the public GitHub Traffic snapshot. Page loads do not increment it.
+async function showRepoVisitors(){
+ const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),7000);
+ try{
+  const r=await fetch('https://raw.githubusercontent.com/qichengxiaoqi/MayDay-BlueMoonEditor/traffic/visitors.svg',{
+   credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',signal:controller.signal
+  });
+  if(!r.ok)return;
+  const match=/<title>仓库访客 · 14 天 · (\d+) 人 · 截至 (\d{4}-\d{2}-\d{2}) UTC<\/title>/.exec(await r.text());
+  if(!match||!Number.isSafeInteger(Number(match[1])))return;
+  const end=Date.parse(match[2]+'T00:00:00Z');
+  if(!Number.isFinite(end))return;
+  const shortDate=ms=>new Date(ms).toISOString().slice(5,10).replace('-','/');
+  document.getElementById('audience').textContent=Number(match[1]).toLocaleString('zh-CN')+' 人';
+  document.getElementById('windowEnd').textContent=shortDate(end-13*86400000)+' – '+shortDate(end);
+  document.querySelector('.visitors').title='GitHub 仓库独立访客 · 截至 '+match[2]+' 的 14 天（UTC）';
+ }catch{/* An unavailable snapshot must not turn into a zero. */}
+ finally{clearTimeout(timeout)}
+}
+showRepoVisitors();
 const $=id=>document.getElementById(id), all=s=>[...document.querySelectorAll(s)];
 const root=document.documentElement, hero=$('sky'), lab=$('stage'), film=$('player'), movie=film.querySelector('video');
 const motion=matchMedia('(prefers-reduced-motion:reduce)'), narrow=matchMedia('(max-width:850px)');

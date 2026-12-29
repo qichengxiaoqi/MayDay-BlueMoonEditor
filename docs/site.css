@@ -34,6 +34,13 @@ nav a:hover,.guide:hover,.tools a:hover,footer a:hover{color:var(--accent)}
 .intro{padding-bottom:3vh}
 .kicker,.over,.live{font-size:12px;font-weight:500;letter-spacing:.22em;color:var(--accent);gap:13px;transition:color .5s}
 .kicker{font-size:15px;color:#e0eaff;letter-spacing:.25em}
+.visitors{display:inline-flex;align-items:center;gap:6px;letter-spacing:.03em;font-size:12px;font-weight:400;color:#c2cde1;padding:3px 0 3px 15px;position:relative;white-space:nowrap}
+.visitors:before{content:"";position:absolute;left:0;height:12px;border-left:1px solid #ffffff45}
+.visitors svg,.visitors:hover{color:var(--accent)}
+.visitors b{color:white;font-weight:500;font-variant-numeric:tabular-nums}
+.visitors span{font-size:11px;color:#aab8d1}
+@media(max-width:540px){.intro .kicker{letter-spacing:.08em;gap:8px;flex-wrap:wrap}.visitors{padding-left:9px;gap:4px;font-size:11px}}
+@media(max-width:370px){.visitors span{display:none}.visitors:after{content:"近14天";font-size:10px;color:#aab8d1}}
 em{display:block;height:7px;width:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 14px 3px rgba(var(--glow),.94)}
 h1{font-size:clamp(68px,6.7vw,118px);font-weight:700;line-height:1.15;letter-spacing:-.064em;margin:.29em 0 .32em -.045em}
 h1 span{color:var(--fade);transition:color .7s;background:linear-gradient(112deg,#fff 8%,currentColor 95%);background-clip:text;-webkit-text-fill-color:transparent}
