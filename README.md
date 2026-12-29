@@ -14,7 +14,7 @@
 
 </div>
 
-https://github.com/user-attachments/assets/27481cd6-d44e-4889-b918-6a33196b1f2c
+https://github.com/user-attachments/assets/518a1254-2c3f-4959-a949-362d0b162815
 
 最难忘的几秒，常常是麦克风转向台下的时候。身边的人一起接着唱，回头看，连最后一排的荧光棒也在跟着摇。
 
