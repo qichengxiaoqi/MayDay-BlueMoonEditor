@@ -7,7 +7,7 @@
 [![最新版本](https://img.shields.io/github/v/release/qichengxiaoqi/MayDay-BlueMoonEditor?label=Release&color=2563eb&style=flat-square)](https://github.com/qichengxiaoqi/MayDay-BlueMoonEditor/releases/latest)
 [![源码可见，仅限非商业使用](https://img.shields.io/badge/Source%20Available-Non--Commercial-0e8578?style=flat-square)](LICENSE.md)
 [![Windows、macOS、Linux 及 Web](https://img.shields.io/badge/Platforms-Windows%20%C2%B7%20macOS%20%C2%B7%20Linux%20%C2%B7%20Web-52658e?style=flat-square)](GUIDE.md#选择下载版本)
-![仓库近 14 天独立访客](https://raw.githubusercontent.com/qichengxiaoqi/MayDay-BlueMoonEditor/traffic/visitors.svg "GitHub Traffic · 截至徽章所示日期的 14 天去重访客，按 UTC 统计")
+![仓库近 14 天独立访客](https://raw.githubusercontent.com/qichengxiaoqi/MayDay-BlueMoonEditor/traffic/visitors.svg?v=2 "GitHub Traffic · 截至徽章所示日期的 14 天去重访客，按 UTC 统计")
 
 [**在线试编**](https://qichengxiaoqi.github.io/MayDay-BlueMoonEditor/editor.html)　·　[**产品官网**](https://qichengxiaoqi.github.io/MayDay-BlueMoonEditor/)　·　[**下载桌面版**](https://github.com/qichengxiaoqi/MayDay-BlueMoonEditor/releases/latest)　·　[**图文指南**](GUIDE.md)
 
