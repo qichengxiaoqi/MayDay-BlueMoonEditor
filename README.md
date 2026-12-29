@@ -8,13 +8,13 @@
 [![源码可见，仅限非商业使用](https://img.shields.io/badge/Source%20Available-Non--Commercial-0e8578?style=flat-square)](LICENSE.md)
 [![Windows、macOS、Linux 及 Web](https://img.shields.io/badge/Platforms-Windows%20%C2%B7%20macOS%20%C2%B7%20Linux%20%C2%B7%20Web-52658e?style=flat-square)](GUIDE.md#选择下载版本)
 
-[**下载桌面版**](https://github.com/qichengxiaoqi/MayDay-BlueMoonEditor/releases/latest)　·　[**在线播放**](https://qichengxiaoqi.github.io/MayDay-BlueMoonEditor/)　·　[**图文指南**](GUIDE.md)
-
-[![点击封面，在线播放《倔强》演出版中蓝色荧光海与烟花的 13 秒片段](docs/preview.jpg)](https://qichengxiaoqi.github.io/MayDay-BlueMoonEditor/)
+[**下载桌面版**](https://github.com/qichengxiaoqi/MayDay-BlueMoonEditor/releases/latest)　·　[**图文指南**](GUIDE.md)
 
 <sub>《倔强》演出片段 · 13 秒 · 含音乐与快速灯光变化</sub>
 
 </div>
+
+https://github.com/user-attachments/assets/27481cd6-d44e-4889-b918-6a33196b1f2c
 
 最难忘的几秒，常常是麦克风转向台下的时候。身边的人一起接着唱，回头看，连最后一排的荧光棒也在跟着摇。
 
@@ -24,14 +24,21 @@ BlueMoon Editor 是歌迷为校园晚会、乐队演出和翻唱排练制作的�
 
 | 想做的效果 | 怎么实现 |
 | --- | --- |
-| 一轮属于自己的蓝月 | 拖动月球、换颜色和透明图标，或换上自己的背景视频。 |
-| 副歌第一拍全场亮灯 | 跟着音乐按 **F** 打点，用八轨时间轴剪辑、吸附和微调四组射灯。 |
-| 台下整齐挥动的荧光海 | 编排荧光棒变色，让冷焰火、六色纸花和烟花在不同段落登场。 |
+| 副歌第一拍全场亮灯 | 单独调整四组射灯的灯数、轨道、扫光角度和闪烁节奏。跟着音乐按 **F** 打点，用八轨时间轴剪辑和微调。 |
+| 台下整齐挥动的荧光海 | 调整荧光棒的长度、摆幅和双色比例，把换色时间点排在下一句合唱。 |
+| 给每首歌设计不同的舞美 | 从蓝月到粉月，自定月球位置、辉光、背景视频与图标。让冷焰火、六色纸花和烟花在不同段落登场。 |
 | 一段能带去彩排的视频 | 先循环试播，再导出片段或全曲。支持 16∶9 和 4∶3，素材和工程留在本地。 |
 
 [![编辑器预览，左侧选择组件，中间看舞台，右侧调整参数，下方剪辑时间轴](docs/console.png)](GUIDE.md#图解入门)
 
-第一次打开，按 **空格** 就能看 24 秒静音演示。也可以[下载离线网页版](https://github.com/qichengxiaoqi/MayDay-BlueMoonEditor/releases/latest/download/BlueMoonEditor-Web.zip)，解压后打开 `index.html`。完整操作见[图解入门](GUIDE.md#图解入门)、[快捷键](GUIDE.md#用时间轴排一段灯光)和[视频导出](GUIDE.md#画幅与导出)。
+## 从安装到第一场试灯
+
+1. **下载并解压**　打开 [Releases](https://github.com/qichengxiaoqi/MayDay-BlueMoonEditor/releases/latest)，选对应系统的版本。Intel、AMD 选 x64，Apple 芯片选 ARM64。解压完整目录，Windows 双击 `BlueMoonEditor.exe`，macOS 打开 `BlueMoonEditor.app`，Linux 运行 `./BlueMoonEditor`。也可以[下载离线网页包](https://github.com/qichengxiaoqi/MayDay-BlueMoonEditor/releases/latest/download/BlueMoonEditor-Web.zip)，解压后用 Chrome 或 Edge 打开 `index.html`。
+2. **先试一段**　按空格播放 24 秒静音演示，选「左上灯组」并开启镜像联动。拖一下灯轨，看看对面的光束如何跟着移动。
+3. **排自己的歌**　点「方案 → 新建空白舞台」，导入自己的音乐。按 **F** 打灯点，双击最下方的荧光棒轨道添加变色点。按 **Ctrl+Z** 撤销。
+4. **带去彩排**　用 **I / O** 设定一段范围，点「导出视频」先录 A–B 区间，满意后再导出全曲。用「方案 → 下载工程 JSON」备份编排，原始素材另存。
+
+[图解入门](GUIDE.md#图解入门) · [时间轴与快捷键](GUIDE.md#用时间轴排一段灯光) · [荧光棒配色](GUIDE.md#荧光棒配色) · [视频导出](GUIDE.md#画幅与导出)
 
 ## 版权与使用范围
 
