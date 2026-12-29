@@ -14,7 +14,7 @@ def public_files():
             if rel.is_absolute() or '..' in rel.parts or not src.is_file() or src.resolve() != src:
                 raise ValueError(f'缺失或无效的发布文件 {rel}')
             allowed = {'.py','.js','.html','.css','.svg','.frag','.cmd'}
-            fixed = {'.gitignore','README.md','requirements.txt','荧光棒配色模板.txt',
+            fixed = {'.gitignore','README.md','GUIDE.md','LICENSE.md','requirements.txt','荧光棒配色模板.txt',
                      'docs/custom-badge.png','docs/console.png','舞台引擎/presets/looks.json'}
             fixed.update(('desktop/main.cjs',
                           'desktop/build.mjs',
