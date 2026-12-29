@@ -1,0 +1,49 @@
+/* Shared desktop and web editing surface */
+main{grid-template-rows:minmax(0,1fr) var(--tl,clamp(278px,38vh,525px));gap:10px}
+#timeline{border-radius:10px;position:relative;isolation:isolate}
+#splitter{position:absolute;inset:0 0 auto;height:8px;cursor:ns-resize;touch-action:none;z-index:1}
+#splitter:after{content:"";position:absolute;left:calc(50% - 23px);width:46px;top:2px;height:3px;background:#3b4d65;border-radius:5px}
+#splitter:hover:after,#splitter:focus-visible:after{background:#78caff}
+#tools{padding:4px 12px 0;height:47px;background:#101824;gap:6px;box-shadow:inset 0 -1px #29364a}
+#editTools{display:flex;gap:4px;align-items:center}
+#editTools button{height:29px;min-width:29px;padding:0 6px;font-size:12px;gap:5px;color:#c4d2ea;border:1px solid transparent;border-radius:6px}
+#editTools button:hover:not(:disabled){background:#223753}
+#editTools .on,#editTools .on:hover:not(:disabled){background:#153d50;color:#7ee4e3;border-color:#2b626e}
+#editTools #removeTool:hover:not(:disabled){color:#ff9986}
+#editTools #moreTools path{stroke-width:3;stroke-linecap:round}
+#tools #jumps{gap:2px}#tools #jumps button{font-size:11px;color:#8aa3c6}
+#tools #bounds{gap:4px}
+#tools #zoomLevel{flex:0 1 96px;min-width:45px}
+#scrollTrack{margin-left:100px;margin-top:3px;height:8px}
+#scrollThumb{background:#344968}#scrollThumb:hover{background:#5679a8}
+#toast{top:64px;bottom:auto;pointer-events:none;padding:7px 14px;font-size:13px;background:#122c40f5;box-shadow:0 4px 18px #0005}
+#markList{max-height:55vh;overflow:auto}
+#markList .line>button:first-child{overflow:hidden;text-overflow:ellipsis;display:block}
+#markList .line{margin-bottom:4px}
+#layers .layer{height:clamp(25px,3.25vh,42px)}
+.railfoot .hint{display:none}.railfoot{padding:3px 4px 6px}
+@media(max-height:795px){#layers .layer{height:clamp(21px,3.04vh,28px)}#layers .layer>button{padding-block:3px}.railfoot .sub{height:26px}.railhead{height:32px}}
+@media(max-width:1170px){#editHint{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:32vw}}
+#timelineCanvas:focus-visible{outline:none}
+.footer{gap:8px;padding:0 12px;color:#96aac5}
+.footer button{font-weight:400;background:transparent}
+#editHint{font-size:12px}
+#shortcuts{color:#8dd9de}
+#clipMenu{position:fixed;z-index:20;background:#172333;border:1px solid #364760;padding:5px;width:224px;border-radius:10px;box-shadow:0 14px 42px #0009;max-height:95vh;overflow:auto}
+#clipMenu button{width:100%;justify-content:space-between;font-size:13px;padding:6px 10px}
+#clipMenu button:hover:not(:disabled){background:#294568}
+#clipMenu small{color:#93abc9;font:11px var(--mono)}
+#clipMenu hr{border:0;height:1px;background:#314158;margin:4px}
+#dialog:has(.keys){width:min(760px,94vw)}
+.keys{display:grid;grid-template-columns:repeat(2,1fr);gap:0 24px}
+.keys>div{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid #293648;padding:9px 0;font-size:13px}
+.keys kbd{color:#c5dfed;font:12px var(--mono)}
+#untrim button{padding:5px 6px}
+#body:has(#fileJson){gap:10px}
+#tools #zoom{min-width:45px}
+#tools button{flex-shrink:0}
+@media(max-width:1550px){#tools #jumps button:nth-child(even){display:none}}
+@media(max-width:1430px){#tools #jumps{display:none}#tools{gap:4px}#editTools{gap:2px}}
+@media(max-width:1270px){#tools{gap:3px;padding-inline:7px}#editTools button{min-width:26px;padding:0 4px}#tools #zoomLevel{max-width:62px}#tools #zoom{display:none}}
+@media(max-height:800px){main{grid-template-rows:minmax(0,1fr) var(--tl,clamp(260px,37vh,305px))}#tools{height:41px}.footer{height:24px}#scrollTrack{height:7px;margin-bottom:2px}}
+@media(max-width:1139px){body{min-width:1024px}#upper{grid-template-columns:138px minmax(0,1fr) 306px}#saved{display:none}#sizePreset{margin-right:auto}header strong{font-size:14px}.time #clock{width:83px}#editTools button{min-width:24px;padding:0 3px}#tools #bounds input{width:72px;font-size:12px}#tools #zoomLevel{min-width:30px}.transport #repeat{width:24px}#tap kbd{display:none}#tap{font-size:12px}#monitor .transport{gap:2px}.footer{gap:4px}.footer button{padding-inline:5px}#trackTitle{max-width:65px}}

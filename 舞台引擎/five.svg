@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <title>舞台控制台 · 数字 5</title>
+  <defs>
+    <linearGradient id="night" x1=".18" y1="0" x2=".76" y2="1">
+      <stop stop-color="#19acf1"/><stop offset=".55" stop-color="#1769df"/><stop offset="1" stop-color="#393ebc"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="46" height="46" rx="13" fill="url(#night)"/>
+  <path d="M.442 -.82H-.452L-.548 -.18H.048A.5 .5 0 0 1 .048 .82H-.08A.52 .52 0 0 1 -.53033 .56" transform="translate(24 24) scale(15.6)"
+        fill="none" stroke="white" stroke-width=".29" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

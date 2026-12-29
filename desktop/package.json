@@ -1,0 +1,14 @@
+{
+  "name": "bluemoon-editor-build",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "devDependencies": {
+    "@electron/packager": "20.3.1",
+    "@resvg/resvg-js": "2.6.2"
+  },
+  "electronVersion": "45.8.2"
+}

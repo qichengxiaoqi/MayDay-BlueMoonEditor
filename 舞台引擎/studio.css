@@ -1,0 +1,68 @@
+:root{--ocean:#69a6ff;--muteblue:#7991b4}
+body{min-width:1140px;min-height:691px}
+#upper{grid-template-columns:clamp(166px,13vw,222px) minmax(0,1fr) clamp(331px,24.5vw,420px)}
+#trackTitle{max-width:165px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#tracks span{color:#83b6ff}#tracks svg{color:#86b6ff}
+.rail{padding:0 9px;overflow:auto;scrollbar-width:thin;scrollbar-color:#344159 transparent}
+.railhead,.railfoot{display:flex;align-items:center;padding:7px 5px}
+.railhead{height:44px;flex:none}
+.railfoot{margin-top:auto;gap:10px;flex-direction:column;align-items:stretch;padding-bottom:12px}
+.railfoot .sub{font-size:12px}.railfoot .hint{text-align:center}
+#layers h5,#panel h5,#globalMotion h5{font-size:12px;letter-spacing:1px;color:#8fa4c2;margin:5px 6px 9px;font-weight:500}
+#layers h5{margin-top:13px}
+.layer{display:flex;align-items:center;border-radius:7px;height:clamp(29px,4.35vh,44px);cursor:pointer;margin-bottom:2px;padding-right:3px}
+.layer:hover{background:#182539}
+.layer.picked{background:#1c3456;box-shadow:inset 0 0 0 1px #335885}
+.layer>button:first-child{flex:1;display:flex;justify-content:flex-start;font-size:13px;gap:9px;padding:6px 8px}
+.layer>button:first-child:hover{background:transparent}
+.layer>button:first-child svg{color:#85a8df}
+.layer.picked button:first-child{color:#e9f6ff}
+.layer .icon{width:24px;height:24px;color:#8797b0}
+.layer .icon svg{width:15px}.layer.off{opacity:.56}
+.layer .dot{display:block;flex:none;width:9px;height:9px;border-radius:3px;margin:0 4px}
+#handles{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+#status{pointer-events:none}
+#panel,#globalMotion{display:grid;gap:12px}
+#panel .line,#globalMotion .line{min-height:28px}
+#panel label,#globals label{font-size:13px}
+#panel .line>label:first-child,#globalMotion .line>label:first-child{width:74px}
+#panel .num,#globalMotion .num{height:29px;width:62px;text-align:center;font:13px var(--mono);padding:4px 2px}
+.num::-webkit-inner-spin-button{appearance:none}
+#panel .unit,#globalMotion .unit{font-size:11px;color:#8a9db8;width:19px}
+#panel .phead{font-size:15px;min-height:31px;display:flex;align-items:center;gap:9px;color:#dfeafe}
+#panel .phead .sub{padding:4px 9px;font-size:12px}
+#panel .switch{display:flex;justify-content:space-between;align-items:center;font-size:13px;cursor:pointer;color:#b6c5dc}
+.switch input{appearance:none;border-radius:18px;background:#3a4b66;width:34px;height:19px;position:relative;cursor:pointer;margin:0}
+.switch input:checked{background:#4787fb}.switch input:before{content:'';position:absolute;width:13px;height:13px;background:#eaf5ff;border-radius:50%;top:2px;left:2px}
+.switch input:checked:before{left:17px}
+#panel input[type=color]{height:30px;width:50px;padding:1px 3px;cursor:pointer}
+#panel .colorDot{width:22px;height:22px;border-radius:50%;padding:0;border:2px solid #7e94bb77}
+#panel .line select{max-width:calc(100% - 76px)}
+#panel hr,.rail hr,#globalMotion hr{border:none;border-top:1px solid #24324a;margin:0;width:100%}
+#panel .bgchoose{display:flex;gap:8px}#panel .bgchoose select{flex:1}
+#panel .hint{font-size:12px}.hint{overflow-wrap:anywhere}
+#tools .sub{height:26px;font-size:12px;padding:2px 8px}
+#tools .on,#layout.on{background:#1a385e;border-color:#365b90;color:#96c9ff}
+#tools .tempo{display:flex;align-items:center;width:auto;font:12px var(--mono);color:#92a6c6;gap:4px;margin-left:3px}
+#bpm{font:14px var(--mono);text-align:center;padding:3px 5px;height:26px;width:62px}
+#tools #jumps button{padding:4px 6px}#tools>b{margin-right:4px}
+#scrollTrack{position:relative;cursor:pointer;background:#141e2e;flex:none;height:12px;border-radius:6px;margin:3px 12px 4px 74px;touch-action:none}
+#scrollThumb{height:100%;border-radius:5px;position:absolute;background:#496484;cursor:grab}#scrollThumb:hover{background:#628ec0}
+#scrollThumb:active{cursor:grabbing}.transport{padding:0 9px;gap:4px}
+#tap{margin-left:6px;padding:0 10px}#vol{width:58px}
+#body .librow{display:flex;gap:7px}#body select{min-width:0}
+#body{overflow-wrap:anywhere}#body .line>select{width:0}
+#dialog:has(#paramsList){width:555px}
+#globalMotion h5{margin:0}
+#toast{pointer-events:none}
+@media(max-width:1399px){#vol,.time .muted{display:none}#tools{gap:4px;padding:0 9px}#tools .sep{margin:0}#bounds input{width:74px}#trackTitle{max-width:118px}#tools #jumps button{font-size:12px;padding:4px}#tools .tempo{gap:2px}header{gap:5px}.transport{gap:3px}}
+@media(max-width:1240px){#upper{grid-template-columns:145px minmax(0,1fr) 317px;gap:7px}header{padding:0 12px}.scroll{padding:10px 12px}#tools>b,#tools .sep{display:none}.transport{padding:0 4px}.rail{padding:0 5px}.time #clock{font-size:14px;width:89px}#speed{width:61px}#tap{padding:0 7px;gap:2px;margin-left:2px}}
+@media(max-height:830px){#panel,#globalMotion{gap:8px}.railfoot .hint{display:none}.railhead{height:35px}#layers h5{margin:4px 6px 6px}.railfoot{padding-bottom:7px}#scrollTrack{height:9px;margin-top:2px;margin-bottom:3px}#tools{height:38px}}
+
+
+#bpm::-webkit-inner-spin-button{appearance:none}
+#bpm{width:58px}
+#globalMotion .line button.sub{padding:3px 6px;font-size:12px}
+#panel .line>.num{font-size:13px}
+#layers .layer .dot{height:8px;width:8px}
+@media(max-width:1240px){#tools #jumps button{padding:4px 3px}#tools{gap:3px}#tools .sub{padding:0 4px}}

@@ -1,0 +1,79 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>五月天舞台控制台</title><link rel="icon" href="five.svg"><link rel="stylesheet" href="ui.css"><link rel="stylesheet" href="studio.css"><link rel="stylesheet" href="tools.css"><link rel="stylesheet" href="timeline.css"></head>
+<body>
+<header>
+ <img id="brand" src="five.svg"><strong>五月天舞台控制台</strong><i class="sep"></i><button class="sub" id="tracks" data-ic="music"><b id="trackTitle">无音乐舞台</b><span>⌄</span></button>
+ <button id="pickAudio" title="导入本地歌曲" data-ic="plus">导入音乐</button><input type="file" hidden id="audioFile" accept=".mp3,.wav,.flac,.m4a">
+ <input type="file" hidden id="badgeFile" accept=".png,.webp,image/png,image/webp">
+ <input type="file" hidden id="bgFile" accept=".mp4,.mov,.m4v,.webm,.mkv,.jpg,.jpeg,.png,.webp,.bmp">
+ <select id="sizePreset" aria-label="视频尺寸" title="预览与导出画幅"><option value="0">16:9 · 1920×1080</option><option value="1">4:3 · 1440×1080</option><option value="2">16:9 · 1280×720</option><option value="3">4:3 · 960×720</option><option id="sNow" hidden></option><option value="custom">自定义尺寸…</option></select>
+ <span id="saved" class="muted push">正在载入…</span>
+ <button id="undo" class="icon" title="撤销 Ctrl+Z" aria-label="撤销" data-ic="undo"></button><button id="redo" class="icon" title="重做 Ctrl+Y" aria-label="重做" data-ic="redo"></button>
+ <button id="help" class="icon" aria-label="操作帮助" title="操作帮助" data-ic="help"></button>
+ <button id="plans" class="sub" data-ic="folder">方案</button><button id="export" class="primary" data-ic="export">导出视频</button>
+</header>
+<main>
+ <div id="upper">
+  <aside class="rail">
+    <div class="railhead"><b>舞台组件</b><button class="icon push on" id="layout" title="显示或隐藏编辑标记 V" aria-label="显示编辑标记" data-ic="move"></button></div>
+    <div id="railbuttons"><button id="mirror" title="轨道沿竖直中轴左右镜像">镜像联动</button><button id="magnet" title="移动时吸附中线和对称位置">吸附</button></div><div id="layers"></div>
+    <div class="railfoot"><button class="sub" id="allGroups" data-ic="pick">选中全部灯组</button><div class="hint">Shift 加选 · Alt 框选</div></div>
+  </aside>
+  <section id="monitor">
+   <div id="stage"><canvas id="live" width="1024" height="576"></canvas><canvas id="handles"></canvas><span id="status">正在连接舞台…</span>
+    <button id="big" class="icon" title="全屏预览" aria-label="全屏预览" data-ic="big"></button>
+   </div>
+   <div class="transport">
+    <button class="icon" id="before" title="上一帧 ←" aria-label="上一帧" data-ic="prev"></button><button id="play" class="play" title="播放或暂停 · 空格" aria-label="播放或暂停" data-ic="play"></button>
+    <button class="icon" id="after" title="下一帧 →" aria-label="下一帧" data-ic="next"></button>
+    <div class="time"><input id="clock" aria-label="跳转时间" value="00:00.000" title="输入分:秒.毫秒并回车"><span class="muted"> / <span id="duration"></span></span></div>
+    <div class="push"></div>
+    <button id="repeat" class="icon" data-ic="loop" title="区间循环 L" aria-label="区间循环"></button>
+    <select id="speed" aria-label="播放速度" title="预览速度"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value=".75">0.75×</option><option value="1" selected>1.0×</option></select>
+    <button id="volume" class="icon" data-ic="sound" title="静音" aria-label="静音"></button><input type="range" id="vol" min="0" max="100" value="60" aria-label="预览音量">
+    <button id="tap" class="accent" title="随音乐按 F，在当前时间插入灯点" data-ic="plus">打灯 <kbd>F</kbd></button>
+   </div>
+  </section>
+  <aside>
+   <nav><button id="componentTab">组件</button><button id="editTab" class="selected">灯点编辑</button><button id="globalTab">全局灯光</button></nav>
+   <div class="scroll"><div id="panel" hidden></div>
+    <div id="multi" hidden></div><div id="inspector">
+     <div class="line" id="eventtitle"><button id="backcue" class="icon" title="上一个灯点" aria-label="上一个灯点" data-ic="left"></button><b id="number"></b><button id="nextcue" class="icon" title="下一个灯点" aria-label="下一个灯点" data-ic="right"></button><div class="push"></div>
+      <button id="muteCue" class="icon" data-ic="eye" title="停用或启用灯点" aria-label="停用灯点"></button><button id="clone" class="icon" title="复制到播放头" aria-label="复制灯点" data-ic="copy"></button><button id="delete" class="icon red" data-ic="trash" title="删除灯点 Delete" aria-label="删除灯点"></button></div>
+     <div id="empty">点击时间轴上的灯点可编辑。先设置下方参数，再按 F 打灯。</div>
+     <div class="line" id="timing"><label for="at">亮起时间</label><div class="step"><button id="less" title="提前一帧" aria-label="提前一帧">−</button><input id="at" aria-label="亮起时间" title="亮度峰值时间，支持分:秒.毫秒"><button id="more" title="延后一帧" aria-label="延后一帧">＋</button></div><button id="align" class="sub" title="移动到当前播放位置">对齐播放头</button></div>
+     <div class="line"><label for="effect">灯光效果</label><select id="effect"><option value="flash">单次闪烁</option><option value="fan">全开 · 扇形</option><option value="repeat">连续闪烁</option><option value="chase">交替追闪</option><option value="dark">压暗</option></select><button id="try" class="sub" data-ic="play" title="从前 1 秒开始试看，结束后自动暂停">试看</button></div>
+     <div class="line" id="bank"><label>灯组</label><div id="banks"><button data-b="4">左上</button><button data-b="8">右上</button><button data-b="1">左下</button><button data-b="2">右下</button></div><button id="all" class="sub">全部</button></div>
+     <div class="line"><label for="power">强度</label><input type="range" id="power" min="0" max="100" value="100"><output id="powerOut">100%</output></div>
+     <div class="triplet"><label>渐亮 <span>ms</span><input id="rise" type="number" min="0" max="3000"></label><label>保持 <span>ms</span><input id="hold" type="number" min="0" max="30000"></label><label>渐退 <span>ms</span><input id="fade" type="number" min="0" max="5000"></label></div>
+     <div id="reps" class="triplet"><label>闪烁次数<input id="count" type="number" min="1" max="32"></label><label>间隔 <span>ms</span><input id="interval" type="number" min="180" max="3000"></label><button class="sub" id="halfBeat">半拍</button></div>
+     <div class="line newrow"><button id="newMode" class="sub" data-ic="plus">新灯点</button><span class="hint" id="hint">按 F 可按当前参数打灯</span></div>
+    </div>
+    <div id="globals" hidden>
+      <div id="globalMotion"></div><div id="sliders"></div>
+      <div class="line"><label for="tint">射灯颜色</label><select id="tint"><option value="0">原版 · 随段落变化</option><option value="1">深蓝</option><option value="2">冰白</option><option value="3">暖金</option></select></div>
+      <div class="line"><label class="check"><input type="checkbox" id="duck">保留原版重点段落的底光起伏</label></div>
+      <div class="line"><button id="pure" class="sub">仅手动打灯</button><button id="normal" class="sub">恢复全局默认</button></div>
+      <div class="hint">底光为 0 时只显示你安排的灯点。灯数按单侧计，仅影响选择「跟随全局灯数」的轨道。</div>
+    </div>
+   </div>
+  </aside>
+ </div>
+ <section id="timeline">
+  <div id="splitter" role="separator" aria-label="调整时间轴高度" title="拖动调整时间轴高度，双击复位" tabindex="0"></div>
+  <div id="tools" class="line"><div id="editTools" role="toolbar" aria-label="剪辑工具"></div><i class="sep"></i>
+  <label class="tempo"><input type="number" min="30" max="300" step=".1" id="bpm" title="每分钟拍数"><span>BPM</span></label>
+  <button class="sub" id="tapBPM" title="按节拍拍击至少三次">测速</button><button class="sub" id="snap" title="打灯和拖动吸附到半拍网格">半拍</button>
+   <div class="push"></div><div id="jumps"></div>
+   <div id="bounds"><button id="setA" title="用播放头设置循环起点 [">A</button><input id="a" aria-label="循环起点"><span>–</span><button id="setB" title="用播放头设置循环终点 ]">B</button><input id="b" aria-label="循环终点"></div>
+   <button id="loopNow" class="icon" title="从 A 循环试听到 B" aria-label="循环试听" data-ic="loop"></button>
+   <i class="sep"></i><button class="icon" id="minus" title="缩小时间轴" aria-label="缩小时间轴" data-ic="minus"></button><input id="zoomLevel" type="range" min="0" max="1000" value="500" aria-label="时间轴缩放"><span id="zoom"></span><button class="icon" id="plus" title="放大时间轴" aria-label="放大时间轴" data-ic="plus"></button><button class="icon" id="fit" data-ic="fit" title="全曲或细调" aria-label="全曲视图"></button>
+  </div>
+  <canvas id="timelineCanvas" tabindex="0" aria-label="时间轴，拖框多选，双击空白新增对应事件"></canvas>
+  <div id="scrollTrack"><div id="scrollThumb"></div></div>
+  <div class="footer"><span id="total"></span><button id="selectAll">全选</button><button id="batch" disabled>批量操作</button><button id="marks" title="列出、编辑或跳至时间标记">标记</button><button id="fitSelection" title="放大选区 Shift+Z">放大选区</button><span id="editHint" class="push"></span><button id="shortcuts">快捷键</button></div>
+ </section>
+</main>
+<div id="clipMenu" role="menu" hidden></div><div id="toast" hidden></div>
+<dialog id="dialog"><div class="line"><h3 id="dialogTitle"></h3><button id="close" aria-label="关闭" class="icon push" data-ic="close"></button></div><div id="body"></div></dialog>
+<audio id="song"  preload="auto"></audio>
+<script src="clips.js"></script><script src="app.js"></script><script src="studio.js"></script><script src="tools.js"></script><script src="timeline.js"></script></body></html>

@@ -1,0 +1,54 @@
+main{grid-template-rows:minmax(0,1fr) clamp(250px,34vh,435px)}
+#sizePreset{height:34px;color:#c6ddff;font:13px var(--mono);margin-left:3px}
+#panel .paperPalette{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;min-width:0}
+#panel .paperPalette input[type=color]{width:100%;min-width:0;padding:1px;max-width:57px}
+.zRank{font:11px var(--mono);color:#90a9c8;min-width:14px;text-align:center;cursor:help}
+#layers .layer>button:first-child{gap:6px;padding-inline:5px}
+#railbuttons,.railCount{display:flex;gap:4px;align-items:center;justify-content:space-between}
+#railbuttons{margin:1px 0 7px}
+#railbuttons button,.footer button,#multi .mini button{font-size:12px;padding:4px 6px;color:#a8c5ed;background:#1a263b;flex:1}
+#railbuttons .on{color:#99e7dc;background:#123235;box-shadow:inset 0 0 0 1px #2a5a60}
+#railbuttons button:hover,.footer button:hover,#multi .mini button:hover{background:#294469;color:#fff}
+.footer{height:31px;flex:none}.footer button{flex:none;padding:2px 9px}
+.layer{height:clamp(26px,3.95vh,43px);margin-bottom:1px}
+.railfoot{padding:6px 4px;gap:5px}
+#layers h5{margin:5px 6px}
+#multi{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;font-size:13px}
+#multi .phead{display:flex;align-items:center;font-size:15px}
+#multi .phead button{font-size:12px;padding:4px 9px}
+#multi .mini{gap:4px}
+#multi .mini button{padding:5px 2px}
+#multi .line,#multi .hint{min-width:0}
+#multi .hint{font-size:12px}
+#multi .line input{width:0}
+#multi .line:not(.mini) button{padding:5px 7px;font-size:13px}
+#sW,#sH{width:100px}
+.badgeRow,.badgeNote{display:flex;align-items:center;gap:7px}
+.badgeRow select{min-width:0;flex:1;width:0}
+.badgeRow button{font-size:12px;color:#c1dcff}
+.badgeNote{font-size:12px;color:#8ba2be;justify-content:space-between;margin-top:-4px}
+.badgeNote button{padding:1px 3px;color:#95caff;font-size:12px}
+.badgeSizes{display:flex;align-items:center;gap:5px}
+.badgeSizes span{width:77px;flex:none;font-size:13px;color:#b6c5dc}
+.badgeSizes button{flex:1;min-width:0;padding:5px 1px;border:1px solid #2b405f;border-radius:6px;background:#142238;color:#bfd2ec;font:12px var(--mono)}
+.badgeSizes button:hover,.badgeSizes button.active{border-color:#528df1;color:#e3efff;background:#204373}
+.badgeSizes button:focus-visible{outline:2px solid #80caff}
+#panel .badgeHint{color:#e5bc82;line-height:1.6}
+#dialog:has(#paramsList){width:min(600px,92vw)}
+#dialog:has(#paramsList) #body{grid-template-columns:minmax(0,1fr)}
+#paramsList,#versions{min-width:0}
+#sHint{color:#92c6ff}
+
+#multi .line label{width:72px}
+#multi input{flex:1;min-width:0}
+#multi .line button{flex:auto}
+#multi #batchAt,.colorLine input[type=text]{font:14px var(--mono)}
+.colorLine input[type=text]{width:98px}
+#multi input[type=color],.colorLine input[type=color]{flex:1;height:31px;padding:2px;cursor:pointer}
+#dialog:has(#txtCode){width:600px}
+#txtCode{resize:vertical;height:250px;background:#09131f;border:1px solid #385378;color:#bdddff;padding:12px;font:14px/1.75 Consolas,Microsoft YaHei;white-space:pre;overflow:auto;border-radius:8px}
+#txtInfo:not(.warn){color:#89dec9}
+@media(max-height:850px){.railfoot .hint{display:none}.railhead{height:34px}.layer{height:clamp(24px,3.9vh,33px)}#railbuttons{margin-bottom:4px}.footer{height:25px}}
+@media(max-width:1320px){header .sub,#pickAudio{padding:0 8px}header .sep{margin:0 2px}#sizePreset{font-size:12px}#saved{font-size:11px}#trackTitle{max-width:92px}header strong{font-size:15px}}
+@media(max-width:1190px){#saved{max-width:64px;white-space:nowrap;overflow:hidden}#railbuttons button{padding:3px 4px}}
+

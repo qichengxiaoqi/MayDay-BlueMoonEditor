@@ -1,0 +1,74 @@
+{
+  "星潮蓝 · 16:9": {
+    "stage": {
+      "format": 0,
+      "rail": 0,
+      "crownScale": 70,
+      "stickCustom": 1,
+      "colorA": "#1367ff",
+      "colorB": "#eff9ff",
+      "mix": 28,
+      "custom": 1,
+      "mc": "#2373f8",
+      "glow": 92
+    },
+    "config": {
+      "heads": 3,
+      "beams": 5,
+      "spread": 88,
+      "base": 92
+    }
+  },
+  "琥珀暮光 · 16:9": {
+    "stage": {
+      "format": 0,
+      "rail": 3,
+      "crownScale": 55,
+      "custom": 1,
+      "mc": "#e68953",
+      "customGlow": 1,
+      "glowColor": "#ffae73",
+      "glow": 83,
+      "stickCustom": 1,
+      "colorA": "#ff944d",
+      "colorB": "#fff3d2",
+      "mix": 22,
+      "cycle": 8
+    },
+    "config": {
+      "heads": 4,
+      "beams": 4,
+      "tint": 3,
+      "base": 84,
+      "spread": 73
+    }
+  },
+  "冰白静场 · 4:3": {
+    "stage": {
+      "format": 1,
+      "rail": 1,
+      "crownScale": 100,
+      "mode": 2,
+      "mr": 242,
+      "my": 425,
+      "custom": 1,
+      "mc": "#78acd3",
+      "customGlow": 1,
+      "glowColor": "#9bdaff",
+      "glow": 60,
+      "particles": 30,
+      "stickCustom": 1,
+      "colorA": "#bfe8ff",
+      "colorB": "#ffffff",
+      "mix": 46,
+      "swing": 48
+    },
+    "config": {
+      "heads": 2,
+      "beams": 3,
+      "tint": 2,
+      "width": 74,
+      "base": 68
+    }
+  }
+}
