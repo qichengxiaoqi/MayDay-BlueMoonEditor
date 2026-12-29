@@ -1,6 +1,6 @@
 <div align="center">
 
-# BlueMoon Editor · 五月天舞台控制台
+# BlueMoon Editor<br>五月天舞台控制台
 
 **给下一次全场大合唱，排一场自己的灯光。**
 
@@ -8,11 +8,11 @@
 [![源码可见，仅限非商业使用](https://img.shields.io/badge/Source%20Available-Non--Commercial-0e8578?style=flat-square)](LICENSE.md)
 [![Windows、macOS、Linux 及 Web](https://img.shields.io/badge/Platforms-Windows%20%C2%B7%20macOS%20%C2%B7%20Linux%20%C2%B7%20Web-52658e?style=flat-square)](GUIDE.md#选择下载版本)
 
-[**下载桌面版**](https://github.com/qichengxiaoqi/MayDay-BlueMoonEditor/releases/latest)　·　[**在线播放 13 秒片段**](https://qichengxiaoqi.github.io/MayDay-BlueMoonEditor/)　·　[**图文使用指南**](GUIDE.md)
+[**下载桌面版**](https://github.com/qichengxiaoqi/MayDay-BlueMoonEditor/releases/latest)　·　[**在线播放**](https://qichengxiaoqi.github.io/MayDay-BlueMoonEditor/)　·　[**图文指南**](GUIDE.md)
 
 [![点击封面，在线播放《倔强》演出版中蓝色荧光海与烟花的 13 秒片段](docs/preview.jpg)](https://qichengxiaoqi.github.io/MayDay-BlueMoonEditor/)
 
-<sub>《倔强》演出版 · 点击封面进入播放器 · 含音乐和快速灯光变化</sub>
+<sub>《倔强》演出片段 · 13 秒 · 含音乐与快速灯光变化</sub>
 
 </div>
 
