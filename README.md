@@ -8,9 +8,9 @@
 [![源码可见，仅限非商业使用](https://img.shields.io/badge/Source%20Available-Non--Commercial-0e8578?style=flat-square)](LICENSE.md)
 [![Windows、macOS、Linux 及 Web](https://img.shields.io/badge/Platforms-Windows%20%C2%B7%20macOS%20%C2%B7%20Linux%20%C2%B7%20Web-52658e?style=flat-square)](GUIDE.md#选择下载版本)
 
-[**下载桌面版**](https://github.com/qichengxiaoqi/MayDay-BlueMoonEditor/releases/latest)　·　[**图文指南**](GUIDE.md)
+[**在线试编**](https://qichengxiaoqi.github.io/MayDay-BlueMoonEditor/editor.html)　·　[**产品官网**](https://qichengxiaoqi.github.io/MayDay-BlueMoonEditor/)　·　[**下载桌面版**](https://github.com/qichengxiaoqi/MayDay-BlueMoonEditor/releases/latest)　·　[**图文指南**](GUIDE.md)
 
-<sub>《倔强》演出片段 · 13 秒 · 含音乐与快速灯光变化</sub>
+<sub>《倔强》演出片段 · 13 秒 · 在下方直接播放，可点音量图标开声 · 含快速灯光变化</sub>
 
 </div>
 
@@ -29,12 +29,20 @@ BlueMoon Editor 是歌迷为校园晚会、乐队演出和翻唱排练制作的�
 | 给每首歌设计不同的舞美 | 从蓝月到粉月，自定月球位置、辉光、背景视频与图标。让冷焰火、六色纸花和烟花在不同段落登场。 |
 | 一段能带去彩排的视频 | 先循环试播，再导出片段或全曲。支持 16∶9 和 4∶3，素材和工程留在本地。 |
 
-[![编辑器预览，左侧选择组件，中间看舞台，右侧调整参数，下方剪辑时间轴](docs/console.png)](GUIDE.md#图解入门)
+## 同一场大合唱，你会选哪种颜色？
+
+| [星海蓝 · 打开蓝月舞台](https://qichengxiaoqi.github.io/MayDay-BlueMoonEditor/editor.html?tone=blue&at=210) | [樱花粉 · 打开粉月舞台](https://qichengxiaoqi.github.io/MayDay-BlueMoonEditor/editor.html?tone=pink&at=210) |
+| :---: | :---: |
+| [![蓝月与蓝白荧光棒，四组射灯准备全开](docs/stage-blue.png)](https://qichengxiaoqi.github.io/MayDay-BlueMoonEditor/editor.html?tone=blue&at=210) | [![粉月、粉色光晕和粉白荧光棒](docs/stage-pink.png)](https://qichengxiaoqi.github.io/MayDay-BlueMoonEditor/editor.html?tone=pink&at=210) |
+
+点开上面任一张图，接手《倔强》**4 分 32 秒、108 个灯点**的静音工程。播放头停在 **03:30**。按空格等两秒，看四组灯一起亮起，再点顶部的蓝色或粉色圆点，让月球、光晕和台下的荧光棒一起换色。
+
+也可以直接从 [鼓点变奏](https://qichengxiaoqi.github.io/MayDay-BlueMoonEditor/editor.html?at=179.4) 或 [焰火谢幕](https://qichengxiaoqi.github.io/MayDay-BlueMoonEditor/editor.html?at=240.115) 开始。在线工程只包含舞台编排，不含音乐和歌词。建议用电脑打开。
 
 ## 从安装到第一场试灯
 
 1. **下载并解压**　打开 [Releases](https://github.com/qichengxiaoqi/MayDay-BlueMoonEditor/releases/latest)，选对应系统的版本。Intel、AMD 选 x64，Apple 芯片选 ARM64。解压完整目录，Windows 双击 `BlueMoonEditor.exe`，macOS 打开 `BlueMoonEditor.app`，Linux 运行 `./BlueMoonEditor`。也可以[下载离线网页包](https://github.com/qichengxiaoqi/MayDay-BlueMoonEditor/releases/latest/download/BlueMoonEditor-Web.zip)，解压后用 Chrome 或 Edge 打开 `index.html`。
-2. **先试一段**　按空格播放 24 秒静音演示，选「左上灯组」并开启镜像联动。拖一下灯轨，看看对面的光束如何跟着移动。
+2. **先试一段**　下载版默认打开「星潮」24 秒静音演示。按空格播放，选「左上灯组」并开启镜像联动。拖一下灯轨，看看对面的光束如何跟着移动。
 3. **排自己的歌**　点「方案 → 新建空白舞台」，导入自己的音乐。按 **F** 打灯点，双击最下方的荧光棒轨道添加变色点。按 **Ctrl+Z** 撤销。
 4. **带去彩排**　用 **I / O** 设定一段范围，点「导出视频」先录 A–B 区间，满意后再导出全曲。用「方案 → 下载工程 JSON」备份编排，原始素材另存。
 

@@ -24,6 +24,8 @@ def public_files():
                           '.github/workflows/release.yml',
                           '.gitattributes',
                           'docs/rig.png',
+                          'docs/stage-blue.png',
+                          'docs/stage-pink.png',
                           'docs/project.png',
                           'docs/render.png',
                           'docs/edit.png',

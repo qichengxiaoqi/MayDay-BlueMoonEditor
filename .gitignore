@@ -12,6 +12,8 @@
 !/start.cmd
 !/荧光棒配色模板.txt
 !/docs/console.png
+!/docs/stage-blue.png
+!/docs/stage-pink.png
 !/docs/custom-badge.png
 !/tools/export_source.py
 !/tools/check_stage.py
@@ -63,3 +65,8 @@
 !/GUIDE.md
 !/LICENSE.md
 !/docs/index.html
+!/docs/site.js
+!/docs/site.css
+!/docs/concert.js
+!/docs/editor.html
+!/docs/stage.js

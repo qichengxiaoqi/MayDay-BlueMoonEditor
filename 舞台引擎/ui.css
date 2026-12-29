@@ -60,4 +60,9 @@ dialog::backdrop{background:#030711aa;backdrop-filter:blur(3px)}h3{margin:0}
 #body .line>label:first-child{width:auto}dialog hr{border:0;border-top:1px solid var(--line);width:100%;margin:3px 0}progress{accent-color:#72abff;width:100%}
 @media(max-height:820px){header{height:49px}main{gap:8px;padding:8px 11px;grid-template-rows:minmax(0,1fr) clamp(211px,29vh,250px)}#upper{gap:8px}.transport{height:46px}nav button{height:36px}.scroll{padding:8px 13px}#globals,#inspector,#sliders{gap:7px}#tools{height:38px}.footer{height:23px}.newrow{padding-top:6px}}
 @media(max-width:1150px){.time .muted,#vol,.jumptext{display:none}#tap{margin-left:0}.transport{gap:3px;padding:0 7px}#tools{padding:0 8px;gap:3px}#tools>b{margin-right:4px}#jumps button{padding:4px 6px}}
-
+#tones{display:flex;align-items:center;gap:4px}
+#tones button{background:var(--tone);box-shadow:inset 0 0 0 4px #101620;padding:0;width:26px;height:26px;border:1px solid #445168;border-radius:50%}
+#tones button:hover,#tones button:focus-visible{border-color:white}
+#toneBlue{--tone:#378bff}#tonePink{--tone:#ff78b5}
+@media(max-width:1250px){header #saved{font-size:0}header #tracks{max-width:140px}}
+@media(max-width:1080px){header strong,header .sep{display:none}}

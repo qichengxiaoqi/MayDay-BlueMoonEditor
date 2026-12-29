@@ -6,6 +6,23 @@ const getMedia=id=>lib.find(x=>x.id===id);
 const chosenMask=()=>editSelection.reduce((r,k)=>isGroup(k)?r|(1<<groupKeys.indexOf(k)):r,0);
 const dataFor=k=>isGroup(k)?project.rigs[k]:project.stage;
 const visible=k=>!!dataFor(k)[isGroup(k)?'enabled':brightness[k]];
+// A single undo step covers the moon, halo, audience and any stick cues.
+function paintStage(p,pink){
+ const g=p.stage;
+ Object.assign(g,{custom:1,customGlow:0,stickCustom:1,mc:pink?'#ff66af':'#2373f8',
+   colorA:pink?'#ff328a':'#1367ff',colorB:pink?'#ffdcf5':'#eff9ff'});
+ for(const e of p.parts)if(e.kind==='stick'){
+   e.a=g.colorA;e.b=g.colorB
+ }
+}
+function changePalette(pink){
+ if(!project)return;
+ if(project.parts.some(e=>e.kind==='stick')&&!confirm('同时更新已有的荧光棒变色点配色？时间和亮度不变，可撤销。'))return;
+ remember();paintStage(project,pink);refresh();changed();
+ toast(pink?'已切换粉月与粉色荧光棒':'已切换蓝月与蓝色荧光棒')
+}
+$('tonePink').onclick=()=>changePalette(true);
+$('toneBlue').onclick=()=>changePalette(false);
 function syncSong(){
  const key=project.song;
  if(songKey===key&&D===project.duration)return;batchIds.clear();
@@ -14,7 +31,7 @@ function syncSong(){
  song.playbackRate=+$('speed').value;song.volume=+$('vol').value/100;if(song===media){song.src=webMode?stageWeb.url(key):'song.wav?id='+key;song.load()}else media.removeAttribute('src');
  wave=null;tempoTaps=[];
  $('duration').textContent=time(D);
- const name=key==='silent'?'无音乐舞台':getMedia(key)?.title||'本地音乐';
+ const name=key==='silent'?(window.stageShow&&D===window.stageShow.duration&&project.events.length?window.stageShowTitle+' · 静音':'无音乐舞台'):getMedia(key)?.title||'本地音乐';
  $('trackTitle').textContent=name;$('tracks').title=name+' · 切换歌曲';document.title='五月天舞台控制台 3 · '+name;
  if(key!=='silent'&&webMode)wave=stageWeb.wave(key);
  else if(key!=='silent')fetch('wave.bin?id='+key).then(r=>r.arrayBuffer()).then(v=>{if(key===songKey){wave=new Uint8Array(v);draw()}});

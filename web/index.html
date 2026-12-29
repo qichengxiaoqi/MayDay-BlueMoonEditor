@@ -61,7 +61,12 @@ dialog::backdrop{background:#030711aa;backdrop-filter:blur(3px)}h3{margin:0}
 #body .line>label:first-child{width:auto}dialog hr{border:0;border-top:1px solid var(--line);width:100%;margin:3px 0}progress{accent-color:#72abff;width:100%}
 @media(max-height:820px){header{height:49px}main{gap:8px;padding:8px 11px;grid-template-rows:minmax(0,1fr) clamp(211px,29vh,250px)}#upper{gap:8px}.transport{height:46px}nav button{height:36px}.scroll{padding:8px 13px}#globals,#inspector,#sliders{gap:7px}#tools{height:38px}.footer{height:23px}.newrow{padding-top:6px}}
 @media(max-width:1150px){.time .muted,#vol,.jumptext{display:none}#tap{margin-left:0}.transport{gap:3px;padding:0 7px}#tools{padding:0 8px;gap:3px}#tools>b{margin-right:4px}#jumps button{padding:4px 6px}}
-
+#tones{display:flex;align-items:center;gap:4px}
+#tones button{background:var(--tone);box-shadow:inset 0 0 0 4px #101620;padding:0;width:26px;height:26px;border:1px solid #445168;border-radius:50%}
+#tones button:hover,#tones button:focus-visible{border-color:white}
+#toneBlue{--tone:#378bff}#tonePink{--tone:#ff78b5}
+@media(max-width:1250px){header #saved{font-size:0}header #tracks{max-width:140px}}
+@media(max-width:1080px){header strong,header .sep{display:none}}
 
 </style><style>
 :root{--ocean:#69a6ff;--muteblue:#7991b4}
@@ -248,6 +253,7 @@ main{grid-template-rows:minmax(0,1fr) var(--tl,clamp(278px,38vh,525px));gap:10px
  <input type="file" hidden id="badgeFile" accept=".png,.webp,image/png,image/webp">
  <input type="file" hidden id="bgFile" accept=".mp4,.mov,.m4v,.webm,.mkv,.jpg,.jpeg,.png,.webp,.bmp">
  <select id="sizePreset" aria-label="视频尺寸" title="预览与导出画幅"><option value="0">16:9 · 1920×1080</option><option value="1">4:3 · 1440×1080</option><option value="2">16:9 · 1280×720</option><option value="3">4:3 · 960×720</option><option id="sNow" hidden></option><option value="custom">自定义尺寸…</option></select>
+ <div id="tones" role="group" aria-label="舞台配色"><button id="toneBlue" title="蓝月与蓝色荧光棒" aria-label="蓝月与蓝色荧光棒"></button><button id="tonePink" title="粉月与粉色荧光棒" aria-label="粉月与粉色荧光棒"></button></div>
  <span id="saved" class="muted push">正在载入…</span>
  <button id="undo" class="icon" title="撤销 Ctrl+Z" aria-label="撤销" data-ic="undo"></button><button id="redo" class="icon" title="重做 Ctrl+Y" aria-label="重做" data-ic="redo"></button>
  <button id="help" class="icon" aria-label="操作帮助" title="操作帮助" data-ic="help"></button>
@@ -640,11 +646,15 @@ async function createWebStage(seed,assets,invalidate){
 // Standalone browser adapter. Media never leaves the current browser origin.
 window.stageWeb=(()=>{
  const seed=stageSeed,library=new Map(),assets=new Map(),demoName='示例_星潮 · 24 秒静音演示.json';
- const saveKey='stage.studio.v3.current';
+ const example=window.stageShow;
+ const exampleName=example?'示例_'+window.stageShowTitle+' · '+example.events.length+' 灯点 · 静音.json':'';
+ const params=new URLSearchParams(location.search);
+ const pink=params.get('tone')==='pink';
+ const saveKey=example?'bluemoon.rehearsal.v1.'+(pink?'pink':'blue'):'stage.studio.v3.current';
  let db,renderer,ready=false,requested=false,last='';
  function openDB(){
   return new Promise((resolve,reject)=>{
-   const request=indexedDB.open('stage-studio-3',1);
+   const request=indexedDB.open(example?'bluemoon-rehearsal-1':'stage-studio-3',1);
    request.onupgradeneeded=()=>{for(const s of ['assets','plans'])request.result.createObjectStore(s)};
    request.onerror=()=>reject(request.error);request.onsuccess=()=>resolve(request.result)
   })
@@ -668,7 +678,8 @@ window.stageWeb=(()=>{
   check(p.version===3&&num(p.duration,.35,3600)&&num(p.pos,0,p.duration+.001));
   check((p.song==='silent'||library.get(p.song)?.kind==='audio')&&Array.isArray(p.loop)&&p.loop.length===2&&p.loop.every(x=>num(x,0,p.duration+.001))&&p.loop[1]-p.loop[0]>=.09);
   const out=dup(seed.blank);
-  for(const k of ['song','duration','pos','loop'])out[k]=p[k];
+  for(const k of ['song','duration','pos'])out[k]=p[k];
+  out.loop=p.loop.slice();
   for(const [c,a] of [[out.stage,p.stage],[out.config,p.config],...Object.keys(out.rigs).map(k=>[out.rigs[k],p.rigs[k]])]){
    for(const [k,v] of Object.entries(c)){
     if(!Object.hasOwn(a,k))continue;
@@ -723,9 +734,13 @@ window.stageWeb=(()=>{
     db=await openDB();
     for(const a of await storage('assets','getAll'))register(a)
    }catch{alert='浏览器不允许持久存储，请在普通窗口打开并下载工程备份'}
-   let current=dup(seed.demo);
+   let current=example?validate(example):dup(seed.demo);
+   if(example&&pink)paintStage(current,true);
    try{const s=localStorage.getItem(saveKey);if(s)current=validate(JSON.parse(s))}
    catch{alert='无法读取上次工程，已载入演示，请检查本地存储和素材'}
+   if(example&&current.song==='silent'&&current.duration===example.duration&&params.has('at')){
+    const at=Number(params.get('at'));if(Number.isFinite(at))current.pos=clamp(at,0,current.duration)
+   }
    return {current,original:dup(seed.blank),library:[...library.values()],alert,job:{state:'idle'}}
   }
   if(name==='validate')return validate(d.show);
@@ -744,7 +759,10 @@ window.stageWeb=(()=>{
   }
   if(name==='params'||name==='files'){
    const full=name==='files',keys=db?await storage('plans','getAllKeys'):[];
-   return [...(full?[demoName]:Object.keys(seed.looks).map(k=>'内置_'+k+'.json')),...keys.reverse().filter(k=>k.startsWith(full?'方案_':'参数_'))]
+   return [...(full?(example?[exampleName,demoName]:[demoName]):Object.keys(seed.looks).map(k=>'内置_'+k+'.json')),...keys.reverse().filter(k=>k.startsWith(full?'方案_':'参数_'))]
+  }
+  if(name==='load'&&example&&d.file===exampleName){
+   const p=validate(example);if(pink)paintStage(p,true);return p
   }
   if(name==='load')return d.file===demoName?dup(seed.demo):validate(await storage('plans','get',d.file));
   if(name==='apply'){
@@ -1456,6 +1474,23 @@ const getMedia=id=>lib.find(x=>x.id===id);
 const chosenMask=()=>editSelection.reduce((r,k)=>isGroup(k)?r|(1<<groupKeys.indexOf(k)):r,0);
 const dataFor=k=>isGroup(k)?project.rigs[k]:project.stage;
 const visible=k=>!!dataFor(k)[isGroup(k)?'enabled':brightness[k]];
+// A single undo step covers the moon, halo, audience and any stick cues.
+function paintStage(p,pink){
+ const g=p.stage;
+ Object.assign(g,{custom:1,customGlow:0,stickCustom:1,mc:pink?'#ff66af':'#2373f8',
+   colorA:pink?'#ff328a':'#1367ff',colorB:pink?'#ffdcf5':'#eff9ff'});
+ for(const e of p.parts)if(e.kind==='stick'){
+   e.a=g.colorA;e.b=g.colorB
+ }
+}
+function changePalette(pink){
+ if(!project)return;
+ if(project.parts.some(e=>e.kind==='stick')&&!confirm('同时更新已有的荧光棒变色点配色？时间和亮度不变，可撤销。'))return;
+ remember();paintStage(project,pink);refresh();changed();
+ toast(pink?'已切换粉月与粉色荧光棒':'已切换蓝月与蓝色荧光棒')
+}
+$('tonePink').onclick=()=>changePalette(true);
+$('toneBlue').onclick=()=>changePalette(false);
 function syncSong(){
  const key=project.song;
  if(songKey===key&&D===project.duration)return;batchIds.clear();
@@ -1464,7 +1499,7 @@ function syncSong(){
  song.playbackRate=+$('speed').value;song.volume=+$('vol').value/100;if(song===media){song.src=webMode?stageWeb.url(key):'song.wav?id='+key;song.load()}else media.removeAttribute('src');
  wave=null;tempoTaps=[];
  $('duration').textContent=time(D);
- const name=key==='silent'?'无音乐舞台':getMedia(key)?.title||'本地音乐';
+ const name=key==='silent'?(window.stageShow&&D===window.stageShow.duration&&project.events.length?window.stageShowTitle+' · 静音':'无音乐舞台'):getMedia(key)?.title||'本地音乐';
  $('trackTitle').textContent=name;$('tracks').title=name+' · 切换歌曲';document.title='五月天舞台控制台 3 · '+name;
  if(key!=='silent'&&webMode)wave=stageWeb.wave(key);
  else if(key!=='silent')fetch('wave.bin?id='+key).then(r=>r.arrayBuffer()).then(v=>{if(key===songKey){wave=new Uint8Array(v);draw()}});

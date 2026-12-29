@@ -37,6 +37,24 @@ def build():
     html = re.sub(r'<script src="[\w.]+"></script>', '', html)
     html = html.replace('</body>', ''.join('<script>\n' + s.replace('</script>', r'<\/script>') +
                                               '\n</script>\n' for s in scripts) + '</body>')
+    # Share the renderer with the product page without booting the editor.
+    def function(src, name):
+        start = src.index('function ' + name + '(')
+        return src[start:src.index('\n}', start) + 2]
+    tools = read('tools.js')
+    timing = read('clips.js')
+    helpers = [
+        "let project; const groupKeys=['lf','rf','lt','rt'], sx=()=>1;",
+        "const round=v=>Math.round(v*1000)/1000, clamp=(v,a,b)=>Math.max(a,Math.min(b,v));",
+        next(l for l in read('app.js').splitlines() if l.startswith('function duration(')),
+        timing[timing.index('function sourceSpan('):timing.index('function cropTo(')],
+        function(tools,'railPoints'), function(tools,'paperRail')
+    ]
+    site = ROOT / 'docs'
+    (site/'stage.js').write_text('\n'.join([head, *helpers, read('webstage.js')]), encoding='utf8', newline='\n')
+    online = html.replace('</head>', '<script src="concert.js"></script></head>')
+    online = online.replace('width=device-width,initial-scale=1', 'width=1180')
+    (site/'editor.html').write_text(online, encoding='utf8', newline='\n')
     dest = ROOT / 'web' / 'index.html'
     dest.parent.mkdir(exist_ok=True)
     dest.write_text(html, encoding='utf-8', newline='\n')

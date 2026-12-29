@@ -2,11 +2,15 @@
 // Standalone browser adapter. Media never leaves the current browser origin.
 window.stageWeb=(()=>{
  const seed=stageSeed,library=new Map(),assets=new Map(),demoName='示例_星潮 · 24 秒静音演示.json';
- const saveKey='stage.studio.v3.current';
+ const example=window.stageShow;
+ const exampleName=example?'示例_'+window.stageShowTitle+' · '+example.events.length+' 灯点 · 静音.json':'';
+ const params=new URLSearchParams(location.search);
+ const pink=params.get('tone')==='pink';
+ const saveKey=example?'bluemoon.rehearsal.v1.'+(pink?'pink':'blue'):'stage.studio.v3.current';
  let db,renderer,ready=false,requested=false,last='';
  function openDB(){
   return new Promise((resolve,reject)=>{
-   const request=indexedDB.open('stage-studio-3',1);
+   const request=indexedDB.open(example?'bluemoon-rehearsal-1':'stage-studio-3',1);
    request.onupgradeneeded=()=>{for(const s of ['assets','plans'])request.result.createObjectStore(s)};
    request.onerror=()=>reject(request.error);request.onsuccess=()=>resolve(request.result)
   })
@@ -30,7 +34,8 @@ window.stageWeb=(()=>{
   check(p.version===3&&num(p.duration,.35,3600)&&num(p.pos,0,p.duration+.001));
   check((p.song==='silent'||library.get(p.song)?.kind==='audio')&&Array.isArray(p.loop)&&p.loop.length===2&&p.loop.every(x=>num(x,0,p.duration+.001))&&p.loop[1]-p.loop[0]>=.09);
   const out=dup(seed.blank);
-  for(const k of ['song','duration','pos','loop'])out[k]=p[k];
+  for(const k of ['song','duration','pos'])out[k]=p[k];
+  out.loop=p.loop.slice();
   for(const [c,a] of [[out.stage,p.stage],[out.config,p.config],...Object.keys(out.rigs).map(k=>[out.rigs[k],p.rigs[k]])]){
    for(const [k,v] of Object.entries(c)){
     if(!Object.hasOwn(a,k))continue;
@@ -85,9 +90,13 @@ window.stageWeb=(()=>{
     db=await openDB();
     for(const a of await storage('assets','getAll'))register(a)
    }catch{alert='浏览器不允许持久存储，请在普通窗口打开并下载工程备份'}
-   let current=dup(seed.demo);
+   let current=example?validate(example):dup(seed.demo);
+   if(example&&pink)paintStage(current,true);
    try{const s=localStorage.getItem(saveKey);if(s)current=validate(JSON.parse(s))}
    catch{alert='无法读取上次工程，已载入演示，请检查本地存储和素材'}
+   if(example&&current.song==='silent'&&current.duration===example.duration&&params.has('at')){
+    const at=Number(params.get('at'));if(Number.isFinite(at))current.pos=clamp(at,0,current.duration)
+   }
    return {current,original:dup(seed.blank),library:[...library.values()],alert,job:{state:'idle'}}
   }
   if(name==='validate')return validate(d.show);
@@ -106,7 +115,10 @@ window.stageWeb=(()=>{
   }
   if(name==='params'||name==='files'){
    const full=name==='files',keys=db?await storage('plans','getAllKeys'):[];
-   return [...(full?[demoName]:Object.keys(seed.looks).map(k=>'内置_'+k+'.json')),...keys.reverse().filter(k=>k.startsWith(full?'方案_':'参数_'))]
+   return [...(full?(example?[exampleName,demoName]:[demoName]):Object.keys(seed.looks).map(k=>'内置_'+k+'.json')),...keys.reverse().filter(k=>k.startsWith(full?'方案_':'参数_'))]
+  }
+  if(name==='load'&&example&&d.file===exampleName){
+   const p=validate(example);if(pink)paintStage(p,true);return p
   }
   if(name==='load')return d.file===demoName?dup(seed.demo):validate(await storage('plans','get',d.file));
   if(name==='apply'){

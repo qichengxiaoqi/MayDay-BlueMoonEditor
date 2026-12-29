@@ -1,82 +1,100 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="dark">
-  <meta name="referrer" content="no-referrer">
-  <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+CiAgPHRpdGxlPuiInuWPsOaOp+WItuWPsCDCtyDmlbDlrZcgNTwvdGl0bGU+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9Im5pZ2h0IiB4MT0iLjE4IiB5MT0iMCIgeDI9Ii43NiIgeTI9IjEiPgogICAgICA8c3RvcCBzdG9wLWNvbG9yPSIjMTlhY2YxIi8+PHN0b3Agb2Zmc2V0PSIuNTUiIHN0b3AtY29sb3I9IiMxNzY5ZGYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMzOTNlYmMiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSI0NiIgaGVpZ2h0PSI0NiIgcng9IjEzIiBmaWxsPSJ1cmwoI25pZ2h0KSIvPgogIDxwYXRoIGQ9Ik0uNDQyIC0uODJILS40NTJMLS41NDggLS4xOEguMDQ4QS41IC41IDAgMCAxIC4wNDggLjgySC0uMDhBLjUyIC41MiAwIDAgMSAtLjUzMDMzIC41NiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjQgMjQpIHNjYWxlKDE1LjYpIgogICAgICAgIGZpbGw9Im5vbmUiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iLjI5IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPC9zdmc+Cg==">
-  <title>倔强 · 13 秒舞台片段 | BlueMoon Editor</title>
-  <meta name="description" content="从蓝色荧光海到最后一束烟花。在线播放 BlueMoon Editor 的演出版片段。">
-  <meta property="og:image" content="https://qichengxiaoqi.github.io/MayDay-BlueMoonEditor/preview.jpg">
-  <style>
-    *{box-sizing:border-box}
-    body{margin:0;color:#f7faff;background:radial-gradient(ellipse at 50% 22%,#152e58 0,transparent 68%),#060d1a;
-      min-height:100vh;font:15px/1.65 system-ui,'PingFang SC','Microsoft YaHei',sans-serif}
-    main{width:min(1080px,92vw,calc((100svh - 228px)*1.778));min-width:min(720px,92vw);margin:auto;padding:clamp(16px,4vh,48px) 0}
-    header,footer,.row,.brand,.play{display:flex;align-items:center;justify-content:space-between;gap:14px}
-    header{margin-bottom:clamp(20px,3vh,34px)}
-    a{color:#b9cdee;text-decoration:none}a:hover{color:#fff;text-decoration:underline}
-    .brand{gap:11px;font:650 18px/1.2 system-ui;letter-spacing:-.45px;color:#fff}
-    .brand span{display:grid;place-items:center;width:32px;height:32px;background:linear-gradient(150deg,#1ebeff,#2740bf);
-      font-size:24px;font-weight:600;border-radius:10px;box-shadow:0 2px 20px #45aaff28}
-    .screen{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#030815;
-      box-shadow:0 0 0 1px #8caff238,0 22px 60px #0005}
-    video{display:block;width:100%;height:100%;background:#020817}
-    #cover{position:absolute;inset:0;cursor:pointer;border:0;display:flex;align-items:end;padding:3.4%;
-      background:linear-gradient(transparent 62%,#010510a1)}
-    #cover[hidden]{display:none}
-    .play{background:#fff;color:#101d34;padding:10px 18px;border-radius:100px;gap:10px;font:650 15px/1.5 system-ui;box-shadow:0 4px 24px #03091d55}
-    .play::before{content:"";border:7px solid transparent;border-right:0;border-left:11px solid #204eaf}
-    #cover:hover .play{background:#d9f2ff}
-    #cover:focus-visible{outline:3px solid white;outline-offset:-5px}
-    .row{margin:24px 0 20px;flex-wrap:wrap}
-    h1{margin:0;font-size:clamp(22px,3vw,30px);letter-spacing:.05em}
-    h1 small{font:500 14px/1.5 system-ui;color:#a9c0e4;letter-spacing:.03em;margin-left:14px}
-    p{color:#b0c4e3;margin:4px 0 0}
-    .download{white-space:nowrap;font-weight:600;color:white;background:#205cd5;border:1px solid #5887eb;
-      border-radius:11px;padding:10px 20px}
-    .download:hover{background:#316ee5;text-decoration:none}
-    footer{border-top:1px solid #91b9fb29;padding-top:16px;color:#97a9c4;font-size:13px;align-items:start;flex-wrap:wrap}
-    @media(max-width:640px){main{padding:22px 0}.screen{border-radius:11px}.play{font-size:13px;padding:7px 12px}
-      .brand{font-size:16px}body{font-size:14px}.row{margin-top:18px;gap:20px}.download{text-align:center;width:100%}
-      h1 small{margin-left:9px;font-size:13px}}
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>BlueMoon Editor · 五月天舞台控制台</title>
+<meta name="description" content="亲手编排射灯、荧光棒与舞台特效。从《倔强》的 108 个灯点开始，在浏览器里试一场自己的演出。">
+<meta property="og:image" content="https://qichengxiaoqi.github.io/MayDay-BlueMoonEditor/stage-blue.png">
+<meta name="theme-color" content="#050610">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Crect width='44' height='44' rx='13' fill='%23255ed8'/%3E%3Ctext x='12' y='34' fill='white' font-size='33' font-family='Arial'%3E5%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="site.css">
+<script defer src="stage.js"></script>
+<script defer src="site.js"></script>
 </head>
-<body>
-  <main>
-    <header>
-      <a class="brand" href="https://github.com/qichengxiaoqi/MayDay-BlueMoonEditor"><span>5</span>BlueMoon Editor</a>
-      <a href="https://github.com/qichengxiaoqi/MayDay-BlueMoonEditor/blob/main/GUIDE.md">图文指南 ↗</a>
-    </header>
-    <section class="screen" aria-label="演出视频">
-      <video id="clip" controls playsinline preload="metadata" poster="preview.jpg" src="preview.mp4"
-        aria-label="倔强舞台片段，13 秒，含音乐、字幕和快速灯光变化">请使用支持 MP4 的浏览器。</video>
-      <button id="cover" hidden aria-label="播放 13 秒舞台片段"><span class="play">播放片段</span></button>
-    </section>
-    <div class="row">
-      <div>
-        <h1>倔强<small>舞台片段 · 00:13</small></h1>
-        <p id="message" role="status">含音乐与快速变化的灯光，请按需播放。</p>
-      </div>
-      <a class="download" href="https://github.com/qichengxiaoqi/MayDay-BlueMoonEditor/releases/latest">下载舞台编辑器 ↓</a>
+<body id="top">
+<header id="navbar"><div class="wrap nav">
+  <a class="word" href="#top"><span>5</span>BlueMoon <b>Editor</b></a>
+  <nav aria-label="主导航"><a href="#playground">舞台设计</a><a href="#show">演示工程</a><a href="#get">下载</a><a href="https://github.com/qichengxiaoqi/MayDay-BlueMoonEditor/blob/main/GUIDE.md">使用指南 ↗</a></nav>
+  <div class="end"><a class="git" href="https://github.com/qichengxiaoqi/MayDay-BlueMoonEditor" aria-label="查看 GitHub 仓库"><svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22" aria-hidden="true"><path d="M12 .8a11.5 11.5 0 0 0-3.64 22.41c.57.1.78-.25.78-.55v-2.22c-3.2.7-3.88-1.37-3.88-1.37-.53-1.32-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35 .95 .1 -.75.4-1.25.73-1.54-2.55-.3-5.23-1.28-5.23-5.7 0-1.26.45-2.29 1.18-3.1-.12-.29-.51-1.46.11-3.05 0 0 .96-.3 3.16 1.18a11 11 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.23 2.76.11 3.05 .74 .81 1.18 1.84 1.18 3.1 0 4.43-2.69 5.39-5.25 5.68 .42 .36 .78 1.06.78 2.14v3.26c0 .31 .21 .66 .79 .55A11.5 11.5 0 0 0 12 .8"/></svg></a>
+  <a class="small go" href="editor.html">打开编辑器 <i>↗</i></a></div>
+</div></header>
+<main>
+<section id="hero">
+  <div id="backdrop"><canvas id="sky" aria-hidden="true"></canvas></div>
+  <div class="shade"></div>
+  <div class="wrap intro">
+    <div class="kicker"><em></em> 五月天舞台控制台</div>
+    <h1>这一场，<br><span>你来控灯。</span></h1>
+    <p>编排射灯的每次扫动，给整片荧光海换色。<br>从第一拍到谢幕，让舞台跟着你的节奏亮起。</p>
+    <div class="actions">
+      <a href="editor.html" class="pill go">在线试编 <i>↗</i></a>
+      <button class="film" id="watch"><span>▶</span>观看演出片段 <small>0:13</small></button>
     </div>
-    <footer>
-      <span>歌迷非营利创作 · 歌曲、录音及相关标志归各自权利人所有。</span>
-      <a href="https://github.com/qichengxiaoqi/MayDay-BlueMoonEditor/blob/main/LICENSE.md">版权与使用范围 ↗</a>
-    </footer>
-  </main>
-  <script>
-    const clip=document.getElementById('clip'),cover=document.getElementById('cover');
-    function reset(){clip.controls=false;cover.hidden=false}
-    function fail(){
-      cover.hidden=true;clip.controls=true;
-      document.getElementById('message').textContent='播放未开始，请使用视频控件重试或换用支持 H.264 的浏览器。';
-    }
-    cover.onclick=()=>{cover.hidden=true;clip.controls=true;clip.focus();clip.play().catch(fail)};
-    clip.addEventListener('ended',reset);
-    clip.addEventListener('error',fail);
-    if(clip.error)fail();else reset();
-  </script>
-</body>
-</html>
+  </div>
+  <div class="wrap heroFoot">
+    <a class="scroll" href="#playground"><span>↓</span>向下体验</a>
+    <div class="control" aria-label="舞台外观">
+      <div class="duo"><button data-tone="blue" aria-pressed="true"><b></b>星海蓝</button><button data-tone="pink" aria-pressed="false"><b></b>樱花粉</button></div>
+      <button id="motion" aria-label="暂停动效" title="暂停动效"><i></i></button>
+    </div>
+  </div>
+</section>
+<section id="playground" class="wrap section">
+  <div class="reveal"><div class="over">01 &nbsp; / &nbsp; LIVE STAGE</div>
+  <h2>舞台上，每一束光都能改。</h2></div>
+  <div class="lab reveal">
+    <div class="screen">
+      <canvas id="stage" role="img" aria-label="随控件实时变化的舞台效果"></canvas>
+      <div class="live"><em></em> 实时预览</div>
+    </div>
+    <div class="deck">
+      <div role="group" aria-label="选择舞台组件" class="tabs">
+        <button aria-pressed="true" data-tab="rig">灯组</button><button data-tab="sticks" aria-pressed="false">荧光棒</button><button data-tab="fx" aria-pressed="false">舞美</button>
+      </div>
+      <div id="rig">
+        <h3>让光束在副歌交汇。</h3><p>试试射灯的疏密和摆幅。进入编辑器，还能为四个灯组分别设轨、调角度、打闪点。</p>
+        <label>每侧灯数<output for="count">4 盏</output><input id="count" type="range" min="1" max="8" value="4"></label>
+        <label>摆动幅度<output for="swing">85%</output><input id="swing" type="range" min="0" max="180" value="85"></label>
+      </div>
+      <div id="sticks" hidden>
+        <h3>给台下一个换色的信号。</h3><p>切换月球和荧光棒的颜色，调整人海的挥动幅度。完整时间轴支持按秒编排变色。</p>
+        <div class="duo"><button data-tone="blue" aria-pressed="true"><b></b>星海蓝</button><button data-tone="pink" aria-pressed="false"><b></b>樱花粉</button></div>
+        <label>挥动幅度<output for="wave">100%</output><input id="wave" type="range" min="0" max="150" value="100"></label>
+      </div>
+      <div id="fx" hidden>
+        <h3>把最后一拍留给烟花。</h3><p>改变月球大小，试放一次谢幕特效。编辑器可以单独安排每一次喷射的时间和强度。</p>
+        <label>月球半径<output for="radius">276 px</output><input id="radius" type="range" min="90" max="400" value="276"></label>
+        <div id="effects"><button data-effect="fire">烟花</button><button data-effect="cold">冷焰火</button><button data-effect="paper">纸花</button></div>
+      </div>
+      <div class="tools"><button id="reset">重置预览</button><a class="go" href="editor.html">进入完整编辑器 ↗</a></div>
+    </div>
+  </div>
+</section>
+<section id="show" class="section">
+  <div class="wrap">
+    <div class="over reveal">02 &nbsp; / &nbsp; OPEN REHEARSAL</div>
+    <div class="feature reveal"><h2>《倔强》的灯，<br>交到你手里。</h2>
+    <div><p>打开这份真实的静音编排，从全场亮灯前两秒开始。试着把闪光挪后半拍，或从下方任选一段，接着编。</p>
+    <a class="pill go" href="editor.html">打开静音工程 <i>↗</i></a></div></div>
+    <div class="strip reveal"><span>04:32.115 <b>全曲时长</b></span><span>108 <b>灯点</b></span><span>8 <b>轨道</b></span></div>
+    <a class="capture go" href="editor.html" aria-label="打开倔强演示工程"><img alt="舞台编辑器界面，左侧选择组件，右边调整参数，下方是八轨时间轴" src="stage-blue.png" data-blue="stage-blue.png" data-pink="stage-pink.png" width="1440" height="900" loading="lazy"></a>
+    <div class="chapters"><a class="go" href="editor.html?at=0"><b>00:00</b>从头编排 <i>↗</i></a><a class="go" href="editor.html?at=179.4"><b>02:59</b>鼓点变奏 <i>↗</i></a><a class="go" href="editor.html?at=210"><b>03:30</b>全开前夕 <i>↗</i></a><a class="go" href="editor.html?at=240.115"><b>04:00</b>焰火谢幕 <i>↗</i></a></div>
+    <p class="note">《倔强》仅含舞台编排，无音乐与歌词。建议使用电脑编辑。</p>
+  </div>
+</section>
+<section id="get" class="section wrap">
+  <div class="reveal"><div class="over">03 &nbsp; / &nbsp; DOWNLOAD</div>
+  <h2>准备好，下一场见。</h2>
+  <p>电脑上离线制作，带着成片去彩排。</p>
+  <div class="downloads">
+    <a href="https://github.com/qichengxiaoqi/MayDay-BlueMoonEditor/releases/latest">Windows</a><a href="https://github.com/qichengxiaoqi/MayDay-BlueMoonEditor/releases/latest">macOS</a><a href="https://github.com/qichengxiaoqi/MayDay-BlueMoonEditor/releases/latest">Linux</a>
+    <a href="https://github.com/qichengxiaoqi/MayDay-BlueMoonEditor/releases/latest/download/BlueMoonEditor-Web.zip">离线网页版 ↓</a>
+  </div><a class="guide" href="https://github.com/qichengxiaoqi/MayDay-BlueMoonEditor/blob/main/GUIDE.md">查看安装指南与快捷键 ↗</a></div>
+</section>
+</main>
+<footer class="wrap"><div>BlueMoon Editor<span>歌迷独立制作 · 非官方 · 仅限非商业使用</span></div><a href="https://github.com/qichengxiaoqi/MayDay-BlueMoonEditor/blob/main/LICENSE.md">许可与版权 ↗</a><a href="#top">回到顶部 ↑</a></footer>
+<dialog id="player" aria-label="演出片段"><div class="movieBar">《倔强》 · 13 秒演出片段<button id="close" aria-label="关闭视频">×</button></div>
+<video src="preview.mp4" poster="preview.jpg" playsinline controls preload="none" aria-label="演出片段，含音乐和快速灯光变化"></video>
+<p>含音乐与快速灯光变化。歌曲、录音和标志等归各自权利人所有。</p></dialog>
+</body></html>
