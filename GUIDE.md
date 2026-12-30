@@ -16,6 +16,45 @@
 
 官网的交互预览可体验灯数、摆幅和特效，进入编辑器时沿用所选配色入口，滑块试调不会改动你的工程。仓库首页的 13 秒有声片段单独播放，不会载入编辑器。
 
+## 六轨分离与伴奏制作
+
+用桌面版或电脑浏览器打开编辑器，顶部点「分轨混音」。可以先在「模型设置」里准备资源，再带电脑去没有网络的排练室。网页演示没有歌曲，需要导入你有权使用的音频。
+
+1. **载入歌曲**　点「导入音乐」，选 MP3、WAV、FLAC 或 M4A，确认切换。已有灯光编排时记得勾选「保留新时长范围内的灯点和组件事件」。
+2. **准备模型**　点「分轨混音 → 模型设置」。首次共约 **204.1 MB**，每个文件单独校验和缓存。默认先试国内镜像，失败时切换原站。可锁定任一来源，或输入自己的 HTTPS 目录并点「保存设置」。自定义源下的五个文件平铺同一层，文件名保持不变，服务器需要允许跨域读取。只选自定义源时不会切到公共站点。
+3. **开始分轨**　「标准」适合先听效果。「精细」提高相邻片段的重叠比例，并对人声做正、负极性两次推理，通常耗时更久。处理在本机 CPU 上运行，耗时可能远超歌曲长度。建议先用 5 至 15 秒测试。每次最多处理 10 分钟的单声道或立体声。保持窗口开启，可取消任务。重新分轨会替换该音源的缓存，已应用的混音仍保留。
+4. **试听与调整**　点「试听」后拖动各轨，范围 0% 到 200%，双击恢复 100%。「独听」可多选。「静音」和「独听」都影响混音导出。换预设会重置六个推子和独听、静音状态。
+5. **导出或继续剪辑**　每行的 WAV 按钮导出该轨的分离原声。「导出混音 WAV」按当前推子输出。「应用到时间轴」会先备份方案，再将混音作为新的本地歌曲供预览和视频导出使用，原曲可在音乐库中找到。按 Ctrl+Z 可以撤销。混音超峰时所有轨道按相同比例降低增益，防止 WAV 削波。浏览器实时视频录制会给编码器预留约 0.1 秒收尾时间，演出需要严格卡时请先试播。
+
+| 预设 | 主唱 | 和声 | 鼓、吉他、贝斯、其他乐器 |
+| --- | ---: | ---: | ---: |
+| 去主唱 | 0% | 100% | 100% |
+| 演出 15% | 15% | 100% | 100% |
+| 纯伴奏 | 0% | 0% | 100% |
+| 原声比例 | 100% | 100% | 100% |
+
+主唱 15% 代表保留该轨原始振幅的 15%，约 −16.5 dB。舞台上想保留台下合唱，先试「去主唱」。如果和声轨里仍有明显主唱残留，先独听和声，再根据听感降低它的音量。现场录音、重叠演唱、混响和失真会带来串音，分轨结果是估计值。
+
+### 模型下载清单
+
+| 文件 | 约大小 | 国内镜像 | 原站 |
+| --- | ---: | --- | --- |
+| `htdemucs_6s_fp16weights.onnx` | 136.43 MB | [HF Mirror](https://hf-mirror.com/StemSplitio/htdemucs-6s-onnx/resolve/main/htdemucs_6s_fp16weights.onnx) | [Hugging Face](https://huggingface.co/StemSplitio/htdemucs-6s-onnx/resolve/main/htdemucs_6s_fp16weights.onnx) |
+| `UVR_MDXNET_KARA_2.onnx` | 52.79 MB | [HF Mirror](https://hf-mirror.com/masszhou/mdxnet/resolve/main/UVR_MDXNET_KARA_2.onnx) | [Hugging Face](https://huggingface.co/masszhou/mdxnet/resolve/main/UVR_MDXNET_KARA_2.onnx) |
+| `ort.wasm.min.js` | 0.05 MB | [npmmirror](https://registry.npmmirror.com/onnxruntime-web/1.31.1/files/dist/ort.wasm.min.js) | [jsDelivr](https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/ort.wasm.min.js) |
+| `ort-wasm-simd-threaded.mjs` | 0.02 MB | [npmmirror](https://registry.npmmirror.com/onnxruntime-web/1.31.1/files/dist/ort-wasm-simd-threaded.mjs) | [jsDelivr](https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/ort-wasm-simd-threaded.mjs) |
+| `ort-wasm-simd-threaded.wasm` | 14.85 MB | [npmmirror](https://registry.npmmirror.com/onnxruntime-web/1.31.1/files/dist/ort-wasm-simd-threaded.wasm) | [jsDelivr](https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/ort-wasm-simd-threaded.wasm) |
+
+- **存放位置**　桌面版缓存在系统应用数据的 `BlueMoonEditor/IndexedDB`，网页版缓存在此站点的 IndexedDB，数据库名均为 `BlueMoonAudio`。这是应用管理的缓存，不能直接往数据库目录复制文件。打开分轨窗口会查找现有缓存，计算前复核 SHA-256。六轨浮点缓存约每分钟 127 MB，另需音源和运算空间。浏览器清除站点数据会清除缓存。换电脑、浏览器或站点前请备份 WAV 和工程。
+- **手动下载**　若浏览器遇到镜像跨域限制，自动模式会尝试原站，也可按表格保存文件。桌面版打开分轨窗口时还会识别系统「下载」目录下原名、大小和校验值相符的五个文件。浏览器须点「模型设置 → 导入已有文件」多选，支持分批导入。点「清理模型」仅清除推理资源缓存。若系统下载目录仍保留对应文件，桌面版下次会再次识别。
+- **隐私**　下载请求只取推理文件。音频在本机解码与分离，不上传歌曲。第三方运行库和权重适用各自的使用条件。项目没有附带模型权重、整首歌曲或个人分轨。
+
+### 分轨实现
+
+[本机分轨引擎](舞台引擎/separator.js) 先在 44.1 kHz 下用 [HTDemucs 6s](https://stemsplit.github.io/demucs-onnx/models/) 提取总人声、鼓、吉他和贝斯，再在人声上使用 [UVR Karaoke 2](https://github.com/TRvlvr/model_repo/releases/tag/all_public_uvr_models) 估计和声。主唱由总人声减去和声得到。钢琴及重建残差归入其他乐器，保留完整混音细节。采用镜像补边、分块重叠加权与归一化，FFT 和逆变换在工作线程运行。
+
+[模型管理](舞台引擎/stemfiles.js) 固定资源版本与校验值。[混音器](舞台引擎/mixer.js) 用同一套音量参数控制试听、24 位 WAV 合成和上时间轴。使用 [ONNX Runtime Web](https://github.com/microsoft/onnxruntime) 执行模型。运行 `node tools/check_mixer.cjs` 可离线验证频谱往返、分块衔接、六轨合成、15% 主唱和峰值控制，不需要下载模型。
+
 ## 选择下载版本
 
 在 [Releases](https://github.com/qichengxiaoqi/MayDay-BlueMoonEditor/releases/latest) 的 **Assets** 选择匹配的压缩包。普通 Intel 或 AMD 电脑选 x64，Apple 芯片选 ARM64。解压整个文件夹再启动，保留程序旁的资源文件。
