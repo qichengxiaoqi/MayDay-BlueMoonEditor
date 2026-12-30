@@ -1,8 +1,10 @@
 <!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>五月天舞台控制台</title><link rel="icon" href="five.svg"><link rel="stylesheet" href="ui.css"><link rel="stylesheet" href="studio.css"><link rel="stylesheet" href="tools.css"><link rel="stylesheet" href="timeline.css"></head>
 <body>
+<link rel="stylesheet" href="mixer.css">
 <header>
  <img id="brand" src="five.svg"><strong>五月天舞台控制台</strong><i class="sep"></i><button class="sub" id="tracks" data-ic="music"><b id="trackTitle">无音乐舞台</b><span>⌄</span></button>
  <button id="pickAudio" title="导入本地歌曲" data-ic="plus">导入音乐</button><input type="file" hidden id="audioFile" accept=".mp3,.wav,.flac,.m4a">
+ <button id="mixDesk" title="分离主唱、和声与乐器，制作演出伴奏"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4m4-9v14m5-17v20m5-15v10m4-8v6"/></svg>分轨混音</button>
  <input type="file" hidden id="badgeFile" accept=".png,.webp,image/png,image/webp">
  <input type="file" hidden id="bgFile" accept=".mp4,.mov,.m4v,.webm,.mkv,.jpg,.jpeg,.png,.webp,.bmp">
  <select id="sizePreset" aria-label="视频尺寸" title="预览与导出画幅"><option value="0">16:9 · 1920×1080</option><option value="1">4:3 · 1440×1080</option><option value="2">16:9 · 1280×720</option><option value="3">4:3 · 960×720</option><option id="sNow" hidden></option><option value="custom">自定义尺寸…</option></select>
@@ -77,4 +79,5 @@
 <div id="clipMenu" role="menu" hidden></div><div id="toast" hidden></div>
 <dialog id="dialog"><div class="line"><h3 id="dialogTitle"></h3><button id="close" aria-label="关闭" class="icon push" data-ic="close"></button></div><div id="body"></div></dialog>
 <audio id="song"  preload="auto"></audio>
-<script src="clips.js"></script><script src="app.js"></script><script src="studio.js"></script><script src="tools.js"></script><script src="timeline.js"></script></body></html>
+<script src="clips.js"></script><script src="app.js"></script><script src="studio.js"></script><script src="tools.js"></script><script src="timeline.js"></script>
+<script src="separator.js"></script><script src="stemfiles.js"></script><script src="mixer.js"></script></body></html>

@@ -25,6 +25,11 @@
 !/舞台引擎/timeline.js
 !/舞台引擎/timeline.css
 !/舞台引擎/browser.js
+!/舞台引擎/separator.js
+!/舞台引擎/stemfiles.js
+!/舞台引擎/mixer.js
+!/舞台引擎/mixer.css
+!/tools/check_mixer.cjs
 !/舞台引擎/webstage.js
 !/舞台引擎/app.js
 !/舞台引擎/studio.js

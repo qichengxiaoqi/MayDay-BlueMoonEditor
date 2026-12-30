@@ -234,6 +234,8 @@ window.stageWeb=(()=>{
     stream=canvas.captureStream(30);
     if(src){
      const out=ctx.createMediaStreamDestination();src.connect(out);
+     const silence=ctx.createConstantSource();
+     silence.offset.value=0;silence.connect(out);silence.start();
      stream.addTrack(out.stream.getAudioTracks()[0])
     }
     rec=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:Math.min(32000000,Math.max(5000000,width*height*7)),audioBitsPerSecond:256000});
@@ -246,7 +248,15 @@ window.stageWeb=(()=>{
     const render=()=>{
      if(aborted||rec.state!=='recording')return;
      const at=left+now()-start;
-     if(at>=right){rec.stop();return}
+     if(at>=right){
+      // Flush pending AAC/Opus packets. The source stops at the chosen out-point.
+      bar.value=1;
+      if(ctx&&at<right+.105){
+       renderer.draw(canvas,project,Math.max(left,right-1/30),width,height,0);
+       requestAnimationFrame(render)
+      }else rec.stop();
+      return
+     }
      try{renderer.draw(canvas,project,at,width,height,1);bar.value=(at-left)/(right-left);requestAnimationFrame(render)}
      catch{abort()}
     };

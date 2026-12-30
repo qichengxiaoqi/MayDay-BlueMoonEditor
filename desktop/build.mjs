@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url'
 
 const root=fileURLToPath(new URL('.',import.meta.url))
 const meta=JSON.parse(readFileSync(join(root,'package.json')))
-const version=(process.env.RELEASE_TAG||'v3.4.0').replace(/^v/,'')
+const version=(process.env.RELEASE_TAG||'v3.5.0').replace(/^v/,'')
 if(!/^\d+\.\d+\.\d+$/.test(version))throw Error('Use vMAJOR.MINOR.PATCH')
 const dir=mkdtempSync(join(tmpdir(),'bluemoon-'))
 const out=join(root,'dist')
@@ -32,6 +32,7 @@ if(process.platform==='darwin'){
 }
 // A clean staging directory prevents personal projects and build tools entering the app.
 copyFileSync(join(root,'main.cjs'),join(dir,'main.cjs'))
+copyFileSync(join(root,'../舞台引擎/stemfiles.js'),join(dir,'stemfiles.cjs'))
 copyFileSync(join(root,'../web/index.html'),join(dir,'index.html'))
 writeFileSync(join(dir,'package.json'),JSON.stringify({
   name:'bluemoon-editor',productName:'BlueMoonEditor',version,main:'main.cjs'

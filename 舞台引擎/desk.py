@@ -159,7 +159,7 @@ async def static(req):
   key=req.query.get('id','')
   lib.get(key,['audio'])
   path=lib.locate(key,'audio' if f=='song.wav' else 'wave')
- elif f in ['index.html','app.js','ui.css','studio.js','studio.css','tools.js','tools.css','clips.js','timeline.js','timeline.css','five.svg']:path=HOME/f
+ elif f in ['index.html','app.js','ui.css','studio.js','studio.css','tools.js','tools.css','clips.js','timeline.js','timeline.css','five.svg','separator.js','stemfiles.js','mixer.js','mixer.css']:path=HOME/f
  else:raise web.HTTPNotFound()
  return web.FileResponse(path,headers={'Cache-Control':'no-store'})
 def launch(url):
@@ -189,7 +189,9 @@ async def main():
  runner=web.AppRunner(srv,access_log=None)
  await runner.setup()
  sock=socket.socket()
- sock.bind(('127.0.0.1',0))
+ # Keep IndexedDB model caches across normal launches. Preserve the private URL token.
+ try:sock.bind(('127.0.0.1',0 if QA else 17936))
+ except OSError:sock.bind(('127.0.0.1',0))
  address='127.0.0.1:'+str(sock.getsockname()[1])
  site=web.SockSite(runner,sock)
  await site.start()

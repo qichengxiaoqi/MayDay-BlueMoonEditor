@@ -17,6 +17,7 @@ def public_files():
             fixed = {'.gitignore','README.md','GUIDE.md','LICENSE.md','requirements.txt','荧光棒配色模板.txt',
                      'docs/custom-badge.png','docs/console.png','舞台引擎/presets/looks.json'}
             fixed.update(('desktop/main.cjs',
+                          'tools/check_mixer.cjs',
                           'desktop/build.mjs',
                           'desktop/distribute.py',
                           'desktop/package.json',
